@@ -135,6 +135,8 @@
   @media (hover: hover) {
     .home-card:hover {
       border-color: var(--h-green);
+      transform: translateY(-7px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
     }
   }
   
