@@ -197,12 +197,13 @@
   }
   
   .home-brand-logo {
-    width: 4rem;
+    width: 34px;
     height: auto;
+    
   }
   
   .home-brand-name {
-    margin-left: calc(4rem * -0.375);
+    margin-left: calc(-12px);
   
     font-family: "Chakra Petch", "Segoe UI", system-ui, sans-serif;
     font-size: 1.2rem;
@@ -305,3 +306,4 @@
       display: none;   
     }
   }
+
