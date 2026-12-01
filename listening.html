@@ -1,70 +1,148 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Clips - Coming Soon</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Listening | Flusso</title>
 
-    body {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      font-family: system-ui, -apple-system, Arial, sans-serif;
-      background: #f7f7f5;
-      color: #222;
-      text-align: center;
-    }
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Figtree:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
 
-    .card {
-      max-width: 480px;
-      width: 100%;
-      background: #fff;
-      border-top: 6px solid #009246; /* green */
-      border-radius: 12px;
-      padding: 48px 32px;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-    }
+    
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="learn.css" />
+    <link rel="stylesheet" href="listening.css" />
+  </head>
 
-    .badge {
-      display: inline-block;
-      background: #ffb400;
-      color: #000;
-      font-size: 13px;
-      font-weight: bold;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      padding: 4px 14px;
-      border-radius: 999px;
-      margin-bottom: 20px;
-    }
+  <body class="inner-page">
+    <!--nav bar -->
+    <header class="flusso-header">
+      <a class="flusso-brand" href="index.html" aria-label="Flusso, home">
+        <img class="flusso-logo" src="image__1_-removebg-preview.png" alt="Flusso Logo"/>
+        <span class="flusso-name" aria-hidden="true">LUSSO</span>
+      </a>
 
-    h1 { font-size: 32px; margin-bottom: 12px; }
+      <div class="topbar-left">
+        <span class="avatar" role="img" aria-label="Profile">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="8.5" r="3.5" />
+            <path d="M5 20c.8-3.5 3.7-5.5 7-5.5s6.2 2 7 5.5" />
+          </svg>
+        </span>
 
-    p { color: #555; line-height: 1.6; margin-bottom: 28px; }
+        <button id="saved-btn" class="icon-btn" aria-label="Saved words">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 3.5h11.5A1.5 1.5 0 0 1 19 5v13.5a1.5 1.5 0 0 1-1.5 1.5H6.5A2.5 2.5 0 0 1 4 17.5v-12A2 2 0 0 1 6 3.5z" />
+            <path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H19" />
+            <path d="M9 7.5h6" />
+          </svg>
+        </button>
+      </div>
 
-    a.back {
-      display: inline-block;
-      background: #ce2b37; /* red */
-      color: #fff;
-      text-decoration: none;
-      padding: 10px 24px;
-      border-radius: 8px;
-      font-weight: bold;
-    }
+      <nav class="flusso-nav" aria-label="Main">
+        <a href="learn.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 11.5 12 4l9 7.5" />
+            <path d="M5.5 10v10h13V10" />
+            <path d="M10 20v-5h4v5" />
+          </svg>
+          <span>Home</span>
+        </a>
+        <a href="vocap.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 6.5C10.4 5 8 4.5 4 4.5v13c4 0 6.4.5 8 2 1.6-1.5 4-2 8-2v-13c-4 0-6.4.5-8 2z" />
+            <path d="M12 6.5v13" />
+          </svg>
+          <span>Vocab</span>
+        </a>
+        <a href="listening.html" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 15v-3a8 8 0 0 1 16 0v3" />
+            <rect x="3" y="14" width="4" height="7" rx="1.5" />
+            <rect x="17" y="14" width="4" height="7" rx="1.5" />
+          </svg>
+          <span>Clips</span>
+        </a>
+        <a href="gramar.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z" />
+            <path d="M14.5 6.5l3 3" />
+          </svg>
+          <span>Grammar</span>
+        </a>
+      </nav>
 
-    a.back:hover { opacity: 0.9; }
-  </style>
-</head>
-<body>
-  <main class="card">
-    <span class="badge">Coming Soon</span>
-    <h1>Clips</h1>
-    <p>We are still working on this section. It has not been launched yet, but it will be available soon.</p>
-    <a class="back" href="learn.html">Back to Home</a>
-  </main>
-</body>
+      <span class="flag" role="img" aria-label="Italian"></span>
+    </header>
+
+    <main class="learn-html">
+      <!--clips list -->
+      <section id="list-view" class="view">
+        <div>
+          <h1 class="listening-title">Clips</h1>
+          <p class="muted">Hear Italian words in context.</p>
+        </div>
+        <div id="clips" class="clip-list"></div>
+      </section>
+
+      <!-- imprtant words -->
+      <section id="words-view" class="view" hidden>
+        <button type="button" class="back-btn" data-back>
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
+          Videos
+        </button>
+
+        <h2 class="topic-heading title-icon">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 18v-6a8 8 0 0 1 16 0v6M4 15h3v5H4zM17 15h3v5h-3z" /></svg>
+          Listen in context
+        </h2>
+        <p class="hint">Watch the video and practise hearing these words in real sentences.</p>
+
+        <div class="clip-info">
+          <div id="clip-avatar" class="clip-avatar"></div>
+          <div>
+            <h3 id="clip-title"></h3>
+            <p id="clip-time" class="muted"></p>
+          </div>
+        </div>
+
+        <ul id="word-list" class="word-list"></ul>
+
+        <button type="button" id="watch-btn" class="btn btn-quiz">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z" /></svg>
+          Watch video
+        </button>
+      </section>
+
+      <!-- watching -->
+      <section id="watch-view" class="view" hidden>
+        <button type="button" class="back-btn" data-back>
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
+          Back
+        </button>
+
+        <h2 id="watch-title" class="topic-heading"></h2>
+        <div id="player" class="player"></div>
+        <ul id="watch-list" class="word-list"></ul>
+      </section>
+
+      <!--saved words -->
+      <section id="saved-view" class="view" hidden>
+        <button type="button" class="back-btn" data-back>
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
+          Back
+        </button>
+
+        <h2 class="topic-heading">Saved words</h2>
+        <ul id="saved-list" class="saved-list"></ul>
+      </section>
+    </main>
+
+    <script src="clips.js"></script>
+    <script src="listening.js"></script>
+  </body>
 </html>
