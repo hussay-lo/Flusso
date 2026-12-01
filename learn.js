@@ -111,24 +111,44 @@ function updateSaveButton() {
   saveBtn.classList.toggle('is-saved', alreadySaved);
 }
 
+
+// Remove symbols so the voice does not read them
+function cleanForSpeech(text) {
+  return text
+    .replace(/\([^)]*\)/g, ' ')
+    .replace(/(\p{L})(?:\/-?[aeio](?!\p{L}))+/gu, '$1')
+    .replace(/\s*[\/\\|=→]\s*|\s+[-–—]\s+/g, ', ')
+    .replace(/[*_+~•#]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .replace(/^[,\s]+|[,\s]+$/g, '');
+}
+// Pick the best Italian voice available on this device
+function bestItalianVoice() {
+  const italian = speechSynthesis
+    .getVoices()
+    .filter((v) => v.lang.toLowerCase().startsWith('it'));
+
+  return italian.find((v) => /natural|neural|enhanced|premium/i.test(v.name))
+    || italian.find((v) => /google/i.test(v.name))
+    || italian[0];
+}
+
 function speak(text) {
   if (!('speechSynthesis' in window)) return;
-
   speechSynthesis.cancel();
 
-  const utterance = new SpeechSynthesisUtterance(text);
+  const utterance = new SpeechSynthesisUtterance(cleanForSpeech(text));
   utterance.lang = 'it-IT';
   utterance.rate = 0.9;
 
-  const italianVoice = speechSynthesis
-    .getVoices()
-    .find((voice) => voice.lang.toLowerCase().startsWith('it'));
+  const voice = bestItalianVoice();
+  if (voice) utterance.voice = voice;
 
-  if (italianVoice) {
-    utterance.voice = italianVoice;
-  }
   speechSynthesis.speak(utterance);
 }
+
+// Load the voice list early
+if ('speechSynthesis' in window) speechSynthesis.getVoices();
 
 function showWord(word) {
   currentWord = word;
@@ -406,3 +426,11 @@ saveBtn.addEventListener('click', () => {
 renderLevels();
 renderTopics();
 renderSaved();
+
+
+// Reload saved words when returning to this page
+window.addEventListener('pageshow', () => {
+  saved = loadSaved();
+  renderSaved();
+  updateSaveButton();
+});
