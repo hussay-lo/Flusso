@@ -11,13 +11,28 @@ if (word) {
   $('english-word').textContent = word.en;
 }
 
+// Remove symbols so the voice does not read them
+function cleanForSpeech(text) {
+  return text
+    .replace(/\([^)]*\)/g, ' ')
+    .replace(/(\p{L})(?:\/-?[aeio](?!\p{L}))+/gu, '$1')
+    .replace(/\s*[\/\\|=→]\s*|\s+[-–—]\s+/g, ', ')
+    .replace(/[*_+~•#]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .replace(/^[,\s]+|[,\s]+$/g, '');
+}
+
 $('speak-btn').addEventListener('click', () => {
   if (!word || !('speechSynthesis' in window)) return;
   speechSynthesis.cancel();
   const utterance = new SpeechSynthesisUtterance(word.it);
   utterance.lang = 'it-IT';
   utterance.rate = 0.9;
-  const voice = speechSynthesis.getVoices().find((v) => v.lang.toLowerCase().startsWith('it'));
+
+  const italian = speechSynthesis.getVoices().filter((v) => v.lang.toLowerCase().startsWith('it'));
+  const voice = italian.find((v) => /natural|neural|enhanced|premium/i.test(v.name))
+    || italian.find((v) => /google/i.test(v.name))
+    || italian[0];
   if (voice) utterance.voice = voice;
   speechSynthesis.speak(utterance);
 });
@@ -96,3 +111,5 @@ $('saved-list').addEventListener('click', (event) => {
 });
 
 renderClip();
+
+if ('speechSynthesis' in window) speechSynthesis.getVoices();
