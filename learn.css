@@ -24,6 +24,8 @@
     --header-height: 5rem;
   }
 }
+
+
  
  
 .inner-page {
@@ -204,7 +206,7 @@
 .learn-html {
   max-width: 480px;
   margin: 0 auto;
-  padding: calc(var(--header-height) + 24px) 16px 48px;
+  padding: 24px 16px 48px;
  
   display: flex;
   flex-direction: column;
