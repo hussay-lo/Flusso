@@ -1,7 +1,7 @@
 const SAVED_KEY = 'flusso.savedWords';
 const $ = (id) => document.getElementById(id);
 
-// ---------- first word
+// ---------- First word
 const topic = typeof levels === 'undefined' ? null
   : levels.flatMap((level) => level.topics).find((t) => t.words.length > 0);
 const word = topic ? topic.words[0] : null;
@@ -25,7 +25,7 @@ function cleanForSpeech(text) {
 $('speak-btn').addEventListener('click', () => {
   if (!word || !('speechSynthesis' in window)) return;
   speechSynthesis.cancel();
-  const utterance = new SpeechSynthesisUtterance(word.it);
+  const utterance = new SpeechSynthesisUtterance(cleanForSpeech(word.it));
   utterance.lang = 'it-IT';
   utterance.rate = 0.9;
 
@@ -37,7 +37,7 @@ $('speak-btn').addEventListener('click', () => {
   speechSynthesis.speak(utterance);
 });
 
-// ---------- first clip
+// ---------- First clip
 const clip = typeof CLIPS === 'undefined' ? null : CLIPS[0];
 
 function esc(text) {
@@ -60,7 +60,7 @@ function renderClip() {
       <div class="clip-row"><h3>${esc(clip.title)}</h3></div>
     </article>`;
 
-  // clip 
+  // Show the player when play is clicked
   if (!id) return;
   $('play-btn').addEventListener('click', () => {
     $('play-btn').outerHTML = `
@@ -72,7 +72,7 @@ function renderClip() {
   });
 }
 
-// ----------saved words
+// ---------- Saved words
 function loadSaved() {
   try {
     return JSON.parse(localStorage.getItem(SAVED_KEY)) || [];
